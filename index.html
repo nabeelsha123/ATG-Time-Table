@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semester Timetable Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- In the head section of index.html -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <script>
+        // Make jsPDF available globally
+        window.jsPDF = window.jspdf.jsPDF;
+    </script>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-text">ATG</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="home.html" class="active">Home</a></li>
+            <li><a href="login.html">Generate</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="#contact" class="contact-link">Contact</a></li>
+            <li><a href="profile.html">Profile</a></li>
+        </ul>
+        <div class="theme-toggle">
+            <i class="fas fa-moon"></i>
+        </div>
+        <div class="burger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+    <!-- Home Page -->
+    <div id="home-page">
+        <h2>Timetable Generator</h2>
+        <label for="semester-count">Number of Semesters:</label>
+        <input type="number" id="semester-count" min="1" max="8" required>
+        <button id="initialize-btn">Initialize Timetable Generation</button>
+        <a href="about.html"><button>About Us</button></a>
+    </div>
+
+    <!-- Subject Initialization Page -->
+    <div id="subject-init" style="display: none;">
+        <div class="container">
+            <h2>Initialize Subjects for Each Semester</h2>
+            <div id="subject-inputs"></div>
+            <div class="navigation-buttons">
+                <button id="back-to-home" class="back-btn">← Back to Home</button>
+                <button id="proceed-semester-config">Proceed to Semester Configuration →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Semester Configuration Page -->
+    <div id="semester-config" style="display: none;">
+        <div class="container">
+            <h2>Semester Configuration</h2>
+
+            <div id="faculty-section">
+                <h3>Faculty Names</h3>
+                <div id="faculty-inputs">
+                    <input type="text" placeholder="Faculty 1" required>
+                </div>
+                <button id="add-faculty">Add Faculty</button>
+            </div>
+
+            <div class="navigation-buttons">
+                <button id="back-to-subjects" class="back-btn">← Back to Subjects</button>
+                <button id="proceed-semester-details">Proceed →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Semester Details Page -->
+    <!-- Semester Details Page -->
+    <div id="semester-details" style="display: none;">
+        <div class="container">
+            <!-- Common Time Settings -->
+            <div class="common-time">
+                <h3>Common Time Settings</h3>
+                <label for="start-time">Start Time:</label>
+                <input type="time" id="start-time" required>
+                <label for="end-time">End Time:</label>
+                <input type="time" id="end-time" required>
+            </div>
+
+            <!-- Semester Tabs -->
+            <div class="semester-tabs-container">
+                <div class="semester-tabs-header">
+                    <!-- Tab buttons will be added here dynamically -->
+                </div>
+                <div class="semester-tabs-content">
+                    <!-- Tab contents will be added here dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <div class="scheduling-constraints">
+            <h3>Scheduling Constraints</h3>
+            <div class="constraint">
+                <input type="checkbox" id="lab-lowfreq-constraint" checked>
+                <label for="lab-lowfreq-constraint">Prevent low frequency periods on lab days</label>
+                <div class="tooltip">
+                    <span class="tooltip-icon">?</span>
+                    <span class="tooltip-text">When checked, low frequency classes won't be scheduled on the same days
+                        as laboratory sessions</span>
+                </div>
+            </div>
+            <div class="constraint">
+                <input type="checkbox" id="max-periods-constraint" checked>
+                <label for="max-periods-constraint">Limit subject periods to maximum 2 per day</label>
+                <div class="tooltip">
+                    <span class="tooltip-icon">?</span>
+                    <span class="tooltip-text">When checked, no subject will be scheduled more than 2 times per day
+                        (excluding lab periods)</span>
+                </div>
+            </div>
+        </div>
+        <div class="navigation-buttons">
+            <button id="back-to-config" class="back-btn">← Back to Configuration</button>
+            <button id="generate-timetables">Generate All Timetables</button>
+        </div>
+    </div>
+
+    <!-- Timetable Display Section -->
+    <div id="timetable-display-section"></div>
+
+
+
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.2.0/firebase-app.js";
+        import { getAuth } from "https://www.gstatic.com/firebasejs/11.2.0/firebase-auth.js";
+        import { getDatabase, ref, set, get, update } from "https://www.gstatic.com/firebasejs/11.2.0/firebase-database.js";
+
+        // ✅ Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyDISijyQwv0wZ-4i-jHdKDOe9zorkpWpbk",
+            authDomain: "timetablegenerator-tg.firebaseapp.com",
+            databaseURL: "https://timetablegenerator-tg-default-rtdb.firebaseio.com",
+            projectId: "timetablegenerator-tg",
+            storageBucket: "timetablegenerator-tg.appspot.com",
+            messagingSenderId: "973876403718",
+            appId: "1:973876403718:web:2cd359227fd6dae06bed87",
+            measurementId: "G-7DGWGXZVW4"
+        };
+
+        // ✅ Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const database = getDatabase(app);
+
+        // ✅ Make Firebase functions globally available
+        window.auth = auth;
+        window.database = database;
+        window.ref = ref;
+        window.set = set;
+        window.get = get;
+        window.update = update; // ✅ Add update()
+    </script>
+
+
+    <!-- ✅ Now load script.js -->
+    <script src="script.js"></script>
+
+
+
+</body>
+
+</html>

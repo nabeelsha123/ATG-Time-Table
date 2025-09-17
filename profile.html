@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile | ATG</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="loading-text animate__animated animate__fadeIn">ATG</div>
+    </div>
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">
+        <span class="logo-text">ATG</span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="home.html" class="active">Home</a></li>
+        <li><a href="index.html">Generate</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="#contact" class="contact-link">Contact</a></li>
+    </ul>
+    <div class="theme-toggle">
+        <i class="fas fa-moon"></i>
+    </div>
+    <div class="burger">
+        <div class="line1"></div>
+        <div class="line2"></div>
+        <div class="line3"></div>
+    </div>
+</nav>
+
+    <!-- Profile Content -->
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="profile-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="profile-info">
+                <h1 id="user-name">Loading...</h1>
+                <p id="user-email"></p>
+                <button id="create-timetable-btn" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Create New Timetable
+                </button>
+            </div>
+        </div>
+
+        <div class="profile-section">
+            <h2>My Timetables</h2>
+            <div id="timetables-container">
+                <div class="loading-spinner"></div>
+            </div>
+        </div>
+
+
+        <!-- Add this after the existing timetables section -->
+        <div class="profile-section">
+            <h2>Faculty Timetables</h2>
+            <div id="faculty-timetables-container">
+                <div class="loading-spinner"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <span class="logo-text">ATG</span>
+                <p>Automatic Timetable Generator</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="index.html">Generate</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h3>Stay Updated</h3>
+                <p>Subscribe to our newsletter for the latest updates</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Your Email">
+                    <button class="btn btn-small">Subscribe</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Automatic Timetable Generator. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Timetable Modal -->
+    <div id="timetable-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="modal-title">Timetable Details</h2>
+            <div id="modal-content"></div>
+            <div class="modal-actions">
+                <button class="btn btn-primary download-pdf-btn">
+                    <i class="fas fa-file-pdf"></i> Download PDF
+                </button>
+                <button class="btn btn-danger delete-timetable-btn">
+                    <i class="fas fa-trash"></i> Delete Timetable
+                </button>
+            </div>
+        </div>
+    </div>
+     
+
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+<script>
+    // Make jsPDF available globally
+    window.jsPDF = window.jspdf.jsPDF;
+    auth.onAuthStateChanged((user) => {
+    if (user) {
+        loadUserProfile(user);
+        loadUserTimetables(user.uid);
+        loadFacultyTimetables(user.uid); // Make sure this is called
+    } else {
+        window.location.href = 'login.html';
+    }
+});
+</script>
+
+
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.2.0/firebase-app.js";
+        import { getAuth } from "https://www.gstatic.com/firebasejs/11.2.0/firebase-auth.js";
+        import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/11.2.0/firebase-database.js";
+
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyDISijyQwv0wZ-4i-jHdKDOe9zorkpWpbk",
+            authDomain: "timetablegenerator-tg.firebaseapp.com",
+            databaseURL: "https://timetablegenerator-tg-default-rtdb.firebaseio.com",
+            projectId: "timetablegenerator-tg",
+            storageBucket: "timetablegenerator-tg.appspot.com",
+            messagingSenderId: "973876403718",
+            appId: "1:973876403718:web:2cd359227fd6dae06bed87",
+            measurementId: "G-7DGWGXZVW4"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const database = getDatabase(app);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Make sure modal stays hidden on load
+            const modal = document.getElementById('timetable-modal');
+            modal.style.display = 'none';
+            modal.classList.add('hidden');
+
+            // Your other initialization code...
+        });
+        document.addEventListener('DOMContentLoaded', () => {
+            // Loading screen animation
+            setTimeout(() => {
+                document.querySelector('.loading-screen').style.opacity = '0';
+                setTimeout(() => {
+                    document.querySelector('.loading-screen').style.display = 'none';
+                }, 500);
+            }, 1000);
+
+            // Mobile navigation toggle
+            const burger = document.querySelector('.burger');
+            const nav = document.querySelector('.nav-links');
+            burger.addEventListener('click', () => {
+                nav.classList.toggle('nav-active');
+                burger.classList.toggle('toggle');
+            });
+
+            // Theme toggle
+            const themeToggle = document.querySelector('.theme-toggle');
+            themeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('light-theme');
+                if (document.body.classList.contains('light-theme')) {
+                    themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                } else {
+                    themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                }
+            });
+
+            // Create timetable button
+            document.getElementById('create-timetable-btn').addEventListener('click', () => {
+                window.location.href = 'index.html';
+            });
+
+            // Check auth state and load profile
+            auth.onAuthStateChanged((user) => {
+                if (user) {
+                    loadUserProfile(user);
+                    loadUserTimetables(user.uid);
+                } else {
+                    window.location.href = 'login.html';
+                }
+            });
+
+            // Modal close button
+            document.querySelector('.close-btn').addEventListener('click', () => {
+                document.getElementById('timetable-modal').style.display = 'none';
+            });
+        });
+
+        function loadUserProfile(user) {
+            document.getElementById('user-name').textContent = user.displayName || 'User';
+            document.getElementById('user-email').textContent = user.email;
+
+            if (!user.displayName) {
+                const avatar = document.querySelector('.profile-avatar');
+                avatar.innerHTML = user.email.charAt(0).toUpperCase();
+            }
+
+            // Explicitly hide modal when loading profile
+            const modal = document.getElementById('timetable-modal');
+            modal.style.display = 'none';
+            modal.classList.add('hidden');
+
+            loadUserTimetables(user.uid);
+            loadFacultyTimetables(user.uid);
+        }
+
+        function loadUserTimetables(userId) {
+    const timetablesContainer = document.getElementById('timetables-container');
+    const timetablesRef = ref(database, `users/${userId}/timetables`);
+
+    get(timetablesRef).then((snapshot) => {
+        timetablesContainer.innerHTML = ''; // Clear loading spinner
+
+        if (!snapshot.exists()) {
+            timetablesContainer.innerHTML = `
+                <div class="empty-message">
+                    <i class="fas fa-calendar-alt" style="font-size: 3rem; margin-bottom: 15px; opacity: 0.5;"></i>
+                    <p>No timetables found. Create your first timetable!</p>
+                </div>
+            `;
+            return;
+        }
+
+        const timetables = snapshot.val();
+        let html = '<div class="timetable-grid">';
+
+        // Iterate through all timetables
+        Object.keys(timetables).forEach(timetableKey => {
+            const timetableData = timetables[timetableKey];
+            const createdAt = timetableData.createdAt ? 
+                new Date(timetableData.createdAt).toLocaleString() : 'No date';
+            const semesterNumber = timetableData.semester || 'N/A';
+            const classNumber = timetableData.class || 'N/A';
+
+            // Create a preview of the timetable (first 3 periods of Monday)
+            let previewHtml = '<table class="timetable-preview-table"><tr><th>Period</th><th>Subject</th></tr>';
+
+            if (timetableData.Monday) {
+                for (let i = 0; i < 3 && i < timetableData.Monday.length; i++) {
+                    previewHtml += `
+                        <tr>
+                            <td>P${i + 1}</td>
+                            <td>${timetableData.Monday[i] || 'Free'}</td>
+                        </tr>
+                    `;
+                }
+            } else {
+                previewHtml += '<tr><td colspan="2">No data for Monday</td></tr>';
+            }
+
+            previewHtml += '</table>';
+
+            // Add timetable card to HTML
+            html += `
+                <div class="timetable-card">
+                    <div class="timetable-card-header">
+                        <h4>Semester ${semesterNumber} - Class ${classNumber}</h4>
+                        <small>Created: ${createdAt}</small>
+                        <button class="btn btn-small view-timetable-btn" 
+                                data-key="${timetableKey}">
+                            View Full
+                        </button>
+                    </div>
+                    ${previewHtml}
+                </div>
+            `;
+        });
+
+        html += '</div>';
+        timetablesContainer.innerHTML = html;
+
+        // Add event listeners to view buttons
+        document.querySelectorAll('.view-timetable-btn').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const timetableKey = e.target.getAttribute('data-key');
+                const user = auth.currentUser;
+                if (user) {
+                    showFullTimetable(user.uid, timetableKey);
+                }
+            });
+        });
+    }).catch((error) => {
+        console.error("Error loading timetables:", error);
+        timetablesContainer.innerHTML = `
+            <div class="error-message">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p>Error loading timetables. Please try again.</p>
+            </div>
+        `;
+    });
+}
+
+
+        function generateFullTimetableHTML(timetable) {
+    let html = `
+        <div class="timetable-container">
+            <table class="full-timetable">
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        <th>Period 1</th>
+                        <th>Period 2</th>
+                        <th>Period 3</th>
+                        <th>Period 4</th>
+                        <th>Period 5</th>
+                        <th>Period 6</th>
+                        <th>Period 7</th>
+                    </tr>
+                </thead>
+                <tbody>
+    `;
+
+    const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+    days.forEach(day => {
+        html += `<tr><td>${day}</td>`;
+        for (let period = 0; period < 7; period++) {
+            const cellContent = timetable[day] && timetable[day][period] ? timetable[day][period] : "Free";
+            const cellClass = cellContent.includes("Lab") ? "lab-slot" :
+                (cellContent === "Free" ? "empty-slot" : "class-slot");
+            html += `<td class="${cellClass}">${cellContent}</td>`;
+        }
+        html += "</tr>";
+    });
+
+    html += `
+                </tbody>
+            </table>
+        </div>
+    `;
+
+    return html;
+}
+
+    // Update the showFullTimetable function
+    // Update the showFullTimetable function
+    function showFullTimetable(userId, timetableKey) {
+    const modal = document.getElementById('timetable-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalContent = document.getElementById('modal-content');
+
+    modal.style.display = 'flex';
+    modal.classList.remove('hidden');
+    
+    modalTitle.textContent = `Timetable Details`;
+    modalContent.innerHTML = '<div class="loading-spinner"></div>';
+
+    // Store current timetable info
+    modal.dataset.userId = userId;
+    modal.dataset.timetableKey = timetableKey;
+
+    const timetableRef = ref(database, `users/${userId}/timetables/${timetableKey}`);
+
+    get(timetableRef).then((snapshot) => {
+        if (snapshot.exists()) {
+            const timetable = snapshot.val();
+            modalContent.innerHTML = generateFullTimetableHTML(timetable);
+
+            // Set up buttons
+            document.querySelector('.download-pdf-btn').onclick = () => {
+                downloadTimetablePDF(userId, timetableKey);
+            };
+
+            document.querySelector('.delete-timetable-btn').onclick = () => {
+                if (confirm('Are you sure you want to delete this timetable?')) {
+                    deleteTimetable(userId, timetableKey);
+                }
+            };
+        } else {
+            modalContent.innerHTML = `<div class="empty-message"><p>Timetable data not found.</p></div>`;
+        }
+    }).catch((error) => {
+        console.error("Error loading timetable:", error);
+        modalContent.innerHTML = `<div class="error-message"><p>Error loading timetable details.</p></div>`;
+    });
+}
+
+
+function downloadTimetablePDF(userId, semester, classNum) {
+    const timetableRef = ref(database, `users/${userId}/timetables/semester${semester}/class${classNum}`);
+
+    get(timetableRef).then((snapshot) => {
+        if (snapshot.exists()) {
+            const timetable = snapshot.val();
+            generatePDF(timetable, `Semester_${semester}_Class_${classNum}_Timetable`);
+        } else {
+            alert('Timetable data not found for download.');
+        }
+    }).catch((error) => {
+        console.error("Error loading timetable for PDF:", error);
+        alert('Error preparing timetable for download.');
+    });
+}
+
+function generatePDF(timetableData, filename) {
+    const doc = new jsPDF({
+        orientation: 'landscape',
+        unit: 'mm'
+    });
+
+    // Set default text color (black)
+    doc.setTextColor(0, 0, 0);
+
+    // Add title with proper styling
+    doc.setFontSize(18);
+    doc.text(filename, 140, 15, { align: 'center' });
+
+    // Create table data
+    const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+    const tableData = [];
+
+    // Header row
+    const headerRow = ['Day'];
+    for (let i = 1; i <= 7; i++) {
+        headerRow.push(`Period ${i}`);
+    }
+    tableData.push(headerRow);
+
+    // Data rows
+    days.forEach(day => {
+        const row = [day];
+        for (let period = 0; period < 7; period++) {
+            const cellContent = timetableData[day] && timetableData[day][period] ? 
+                timetableData[day][period] : "Free";
+            row.push(cellContent);
+        }
+        tableData.push(row);
+    });
+
+    // Generate the table with proper styling
+    doc.autoTable({
+        head: [tableData[0]],
+        body: tableData.slice(1),
+        startY: 25,
+        styles: {
+            fontSize: 10,
+            cellPadding: 3,
+            overflow: 'linebreak',
+            textColor: [0, 0, 0], // Black text
+            font: 'helvetica', // Use standard PDF font
+            fontStyle: 'normal'
+        },
+        headStyles: {
+            fillColor: [70, 107, 175], // Darker blue for header
+            textColor: [255, 255, 255] // White text for header
+        },
+        columnStyles: {
+            0: { cellWidth: 20 } // Day column width
+        },
+        didDrawCell: (data) => {
+            // Skip styling for header row
+            if (data.section === 'head') return;
+            
+            // Style lab sessions
+            if (data.cell.raw.includes("Lab")) {
+                doc.setFillColor(200, 230, 200); // Light green
+                doc.rect(data.cell.x, data.cell.y, data.cell.width, data.cell.height, 'F');
+                doc.setTextColor(0, 0, 0); // Black text
+            }
+            // Style regular classes
+            else if (!data.cell.raw.includes("Free")) {
+                doc.setFillColor(230, 230, 250); // Light purple
+                doc.rect(data.cell.x, data.cell.y, data.cell.width, data.cell.height, 'F');
+                doc.setTextColor(0, 0, 0); // Black text
+            }
+            // Style free periods
+            else {
+                doc.setFillColor(255, 255, 255); // White
+                doc.rect(data.cell.x, data.cell.y, data.cell.width, data.cell.height, 'F');
+                doc.setTextColor(0, 0, 0); // Black text
+            }
+            
+            // Explicitly draw the text
+            doc.text(data.cell.raw, data.cell.x + 2, data.cell.y + 7);
+        }
+    });
+
+    // Save the PDF
+    doc.save(`${filename}.pdf`);
+}
+
+function deleteTimetable(userId, timetableKey) {
+    const timetableRef = ref(database, `users/${userId}/timetables/${timetableKey}`);
+
+    const deleteBtn = document.querySelector('.delete-timetable-btn');
+    const originalText = deleteBtn.innerHTML;
+    deleteBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Deleting...';
+    deleteBtn.disabled = true;
+
+    set(timetableRef, null).then(() => {
+        document.getElementById('timetable-modal').style.display = 'none';
+        loadUserTimetables(userId); // Refresh the timetable list
+    }).catch((error) => {
+        console.error("Error deleting timetable:", error);
+        alert('Error deleting timetable. Please try again.');
+    }).finally(() => {
+        deleteBtn.innerHTML = originalText;
+        deleteBtn.disabled = false;
+    });
+}
+        // Update modal close functionality
+        document.querySelector('.close-btn').addEventListener('click', () => {
+            closeModal();
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (event) => {
+            const modal = document.getElementById('timetable-modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        // New function to close modal
+        function closeModal() {
+            const modal = document.getElementById('timetable-modal');
+            modal.style.display = 'none';
+            modal.classList.add('hidden');
+        }
+    </script>
+
+
+<script src="script.js"></script>
+</body>
+
+</html>

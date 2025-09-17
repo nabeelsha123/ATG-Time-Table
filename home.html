@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automatic Timetable Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="loading-text animate__animated animate__fadeIn">ATG</div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-text">ATG</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="home.html" class="active">Home</a></li>
+            <li><a href="login.html">Generate</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="#contact" class="contact-link">Contact</a></li>
+        </ul>
+        <div class="theme-toggle">
+            <i class="fas fa-moon"></i>
+        </div>
+        <div class="burger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content animate__animated animate__fadeInUp">
+            <h1>Automatic Timetable Generator</h1>
+            <p>Streamline your academic scheduling with our smart, constraint-based timetable generator</p>
+            <div class="cta-buttons">
+                <a href="login.html" class="btn btn-primary">Get Started</a>
+                <a href="about.html" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+        <div class="hero-image animate__animated animate__fadeInRight">
+            <div class="timetable-preview">
+                <div class="timetable-header">
+                    <div class="time-slot"></div>
+                    <div>Monday</div>
+                    <div>Tuesday</div>
+                    <div>Wednesday</div>
+                    <div>Thursday</div>
+                    <div>Friday</div>
+                </div>
+                <div class="timetable-body">
+                    <!-- Dynamic timetable cells will appear here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2 class="section-title">Key Features</h2>
+        <div class="carousel-container">
+            <div id="featuresCarousel" class="carousel">
+                <div class="carousel-slide active">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <h3>Dynamic Configuration</h3>
+                        <p>Easily assign subjects and multiple teachers with our intuitive interface</p>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3>Automatic Generation</h3>
+                        <p>Ensure 35 periods per week with all scheduling constraints automatically enforced</p>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <h3>Smart Lab Scheduling</h3>
+                        <p>Labs scheduled as 3 consecutive periods with intelligent placement rules</p>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Customizable Periods</h3>
+                        <p>Define start and end times for all periods according to your needs</p>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-moon"></i>
+                        </div>
+                        <h3>Dark Mode</h3>
+                        <p>Toggle between light and dark mode for better user experience</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-controls">
+                <button class="carousel-prev"><i class="fas fa-chevron-left"></i></button>
+                <div class="carousel-indicators">
+                    <span class="indicator active" data-index="0"></span>
+                    <span class="indicator" data-index="1"></span>
+                    <span class="indicator" data-index="2"></span>
+                    <span class="indicator" data-index="3"></span>
+                    <span class="indicator" data-index="4"></span>
+                </div>
+                <button class="carousel-next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <h2 class="section-title">How It Works</h2>
+        <div class="steps-container">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Define Your Structure</h3>
+                    <p>Enter the number of semesters, classes, subjects, and faculty members</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Set Constraints</h3>
+                    <p>Configure subject frequencies, lab schedules, and assign teachers</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Generate Timetables</h3>
+                    <p>Our algorithm creates optimized timetables based on your requirements</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Export and Share</h3>
+                    <p>Download your timetables as PDFs for easy sharing and printing</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <h2 class="section-title">What Users Say</h2>
+        <div class="testimonial-carousel">
+            <div class="testimonial-slide active">
+                <div class="testimonial-card">
+                    <div class="quote-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <p class="testimonial-text">ATG has saved our department countless hours. The constraints system ensures all our requirements are met perfectly.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Dr. Sarah Johnson</h4>
+                            <p>Department Head, Computer Science</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-slide">
+                <div class="testimonial-card">
+                    <div class="quote-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <p class="testimonial-text">I love the intuitive interface and how it handles faculty conflicts automatically. Best scheduling tool we've used!</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Prof. Michael Chen</h4>
+                            <p>Academic Coordinator</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-slide">
+                <div class="testimonial-card">
+                    <div class="quote-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <p class="testimonial-text">The lab scheduling feature is brilliant. It saves us from the headache of manually arranging consecutive periods.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Lisa Rodriguez</h4>
+                            <p>Lab Manager, Engineering Department</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-controls">
+            <div class="testimonial-indicators">
+                <span class="testimonial-indicator active" data-index="0"></span>
+                <span class="testimonial-indicator" data-index="1"></span>
+                <span class="testimonial-indicator" data-index="2"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <p>support@atg-timetable.com</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <p>+1 (555) 123-4567</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <p>123 Education Ave, Learning City</p>
+                </div>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            <form class="contact-form">
+                <div class="form-group">
+                    <input type="text" id="name" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="message" placeholder="Your Message" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <span class="logo-text">ATG</span>
+                <p>Automatic Timetable Generator</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="generator.html">Generate</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h3>Stay Updated</h3>
+                <p>Subscribe to our newsletter for the latest updates</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Your Email">
+                    <button class="btn btn-small">Subscribe</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Automatic Timetable Generator. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Loading screen animation
+        window.onload = function() {
+            setTimeout(function() {
+                document.querySelector('.loading-screen').style.opacity = '0';
+                setTimeout(function() {
+                    document.querySelector('.loading-screen').style.display = 'none';
+                }, 500);
+            }, 2000);
+
+            // Initialize timetable preview with random data
+            initTimetablePreview();
+            
+            // Initialize carousels
+            initCarousels();
+            
+            // Mobile navigation toggle
+            const burger = document.querySelector('.burger');
+            const nav = document.querySelector('.nav-links');
+            burger.addEventListener('click', () => {
+                nav.classList.toggle('nav-active');
+                burger.classList.toggle('toggle');
+            });
+            
+            // Theme toggle
+            const themeToggle = document.querySelector('.theme-toggle');
+            themeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('light-theme');
+                if (document.body.classList.contains('light-theme')) {
+                    themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                } else {
+                    themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                }
+            });
+        };
+
+        // Generate a random timetable preview
+        function initTimetablePreview() {
+            const timetableBody = document.querySelector('.timetable-body');
+            const subjects = ['Math', 'Physics', 'Chemistry', 'Biology', 'Computer Science', 'English', 'History'];
+            const colors = ['#ff9999', '#99ff99', '#9999ff', '#ffff99', '#ff99ff', '#99ffff', '#ffcc99'];
+            
+            for (let i = 0; i < 7; i++) {
+                const row = document.createElement('div');
+                row.className = 'timetable-row';
+                
+                const timeSlot = document.createElement('div');
+                timeSlot.className = 'time-slot';
+                timeSlot.textContent = `P${i+1}`;
+                row.appendChild(timeSlot);
+                
+                for (let j = 0; j < 5; j++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'timetable-cell';
+                    
+                    // Randomly decide if it's a lab or regular subject
+                    if (Math.random() < 0.1) {
+                        cell.textContent = 'Lab';
+                        cell.style.backgroundColor = '#37474F';
+                        cell.style.color = '#e0f7fa';
+                    } else {
+                        const randomSubject = subjects[Math.floor(Math.random() * subjects.length)];
+                        const randomColor = colors[subjects.indexOf(randomSubject)];
+                        cell.textContent = randomSubject;
+                        cell.style.backgroundColor = randomColor;
+                        cell.style.color = '#333';
+                    }
+                    
+                    // Animate cell appearance
+                    setTimeout(() => {
+                        cell.style.opacity = '1';
+                    }, (i * 5 + j) * 100);
+                    
+                    row.appendChild(cell);
+                }
+                
+                timetableBody.appendChild(row);
+            }
+        }
+
+        // Initialize carousels
+        function initCarousels() {
+            // Features carousel
+            let currentSlide = 0;
+            const slides = document.querySelectorAll('.carousel-slide');
+            const indicators = document.querySelectorAll('.indicator');
+            const totalSlides = slides.length;
+            
+            document.querySelector('.carousel-next').addEventListener('click', () => {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                updateCarousel();
+            });
+            
+            document.querySelector('.carousel-prev').addEventListener('click', () => {
+                currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+                updateCarousel();
+            });
+            
+            indicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', () => {
+                    currentSlide = index;
+                    updateCarousel();
+                });
+            });
+            
+            function updateCarousel() {
+                slides.forEach((slide, index) => {
+                    if (index === currentSlide) {
+                        slide.classList.add('active');
+                    } else {
+                        slide.classList.remove('active');
+                    }
+                });
+                
+                indicators.forEach((indicator, index) => {
+                    if (index === currentSlide) {
+                        indicator.classList.add('active');
+                    } else {
+                        indicator.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Auto rotate carousel
+            setInterval(() => {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                updateCarousel();
+            }, 5000);
+            
+            // Testimonial carousel
+            let currentTestimonial = 0;
+            const testimonialSlides = document.querySelectorAll('.testimonial-slide');
+            const testimonialIndicators = document.querySelectorAll('.testimonial-indicator');
+            const totalTestimonials = testimonialSlides.length;
+            
+            testimonialIndicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', () => {
+                    currentTestimonial = index;
+                    updateTestimonialCarousel();
+                });
+            });
+            
+            function updateTestimonialCarousel() {
+                testimonialSlides.forEach((slide, index) => {
+                    if (index === currentTestimonial) {
+                        slide.classList.add('active');
+                    } else {
+                        slide.classList.remove('active');
+                    }
+                });
+                
+                testimonialIndicators.forEach((indicator, index) => {
+                    if (index === currentTestimonial) {
+                        indicator.classList.add('active');
+                    } else {
+                        indicator.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Auto rotate testimonials
+            setInterval(() => {
+                currentTestimonial = (currentTestimonial + 1) % totalTestimonials;
+                updateTestimonialCarousel();
+            }, 6000);
+        }
+    </script>
+</body>
+</html>

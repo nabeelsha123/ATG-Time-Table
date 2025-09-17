@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Automatic Timetable Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+<body>
+    
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-text">ATG</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="index.html">Generate</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="home.html#contact" class="contact-link">Contact</a></li>
+        </ul>
+        <div class="theme-toggle">
+            <i class="fas fa-moon"></i>
+        </div>
+        <div class="burger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+    <!-- About Hero Section -->
+    <section class="about-hero">
+        <div class="about-hero-content animate__animated animate__fadeInUp">
+            <h1>About Automatic Timetable Generator</h1>
+            <p>A powerful web application designed to automate and optimize class scheduling while ensuring fairness, efficiency, and flexibility.</p>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission">
+        <div class="mission-content">
+            <div class="mission-text">
+                <h2>Our Mission</h2>
+                <p>At ATG, we believe that educational institutions should spend less time on administrative scheduling and more time on teaching. Our mission is to provide a powerful, intelligent solution that eliminates the complexities of timetable creation, allowing educators to focus on what truly matters - education.</p>
+            </div>
+            <div class="mission-values">
+                <div class="value-card">
+                    <i class="fas fa-balance-scale"></i>
+                    <h3>Fairness</h3>
+                    <p>Equal distribution of subjects and faculty workload</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Efficiency</h3>
+                    <p>Optimized scheduling that saves time and resources</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-sliders-h"></i>
+                    <h3>Flexibility</h3>
+                    <p>Customizable constraints to meet specific needs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section with Animation -->
+    <section class="features-details">
+        <h2 class="section-title">Core Features</h2>
+        <div class="features-grid">
+            <div class="feature-detail-card" data-aos="fade-up">
+                <div class="feature-detail-icon">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <h3>Dynamic Configuration</h3>
+                <p>Assign subjects and multiple teachers manually with our intuitive interface. Configure everything just the way you need it.</p>
+            </div>
+            <div class="feature-detail-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-detail-icon">
+                    <i class="fas fa-magic"></i>
+                </div>
+                <h3>Automatic Generation</h3>
+                <p>Ensures exactly 35 periods per week and follows all constraints automatically. No more manual juggling of classes.</p>
+            </div>
+            <div class="feature-detail-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="feature-detail-icon">
+                    <i class="fas fa-flask"></i>
+                </div>
+                <h3>Lab Scheduling</h3>
+                <p>Labs are scheduled as 3 consecutive periods, always before other subjects, and never in the first period.</p>
+            </div>
+            <div class="feature-detail-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="feature-detail-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3>Customizable Periods</h3>
+                <p>Define start and end times for periods according to your institution's schedule and requirements.</p>
+            </div>
+            <div class="feature-detail-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="feature-detail-icon">
+                    <i class="fas fa-moon"></i>
+                </div>
+                <h3>Dark Mode</h3>
+                <p>Built-in dark mode toggle for better user experience during late-night scheduling sessions.</p>
+            </div>
+            <div class="feature-detail-card" data-aos="fade-up" data-aos-delay="500">
+                <div class="feature-detail-icon">
+                    <i class="fas fa-calculator"></i>
+                </div>
+                <h3>Faculty Workload</h3>
+                <p>Automatically calculates weekly hours per faculty member to ensure balanced distribution.</p>
+            </div>
+            <div class="feature-detail-card" data-aos="fade-up" data-aos-delay="600">
+                <div class="feature-detail-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>Multiple Teachers</h3>
+                <p>Supports teacher-sharing across multiple classes with built-in conflict prevention.</p>
+            </div>
+            <div class="feature-detail-card" data-aos="fade-up" data-aos-delay="700">
+                <div class="feature-detail-icon">
+                    <i class="fas fa-file-pdf"></i>
+                </div>
+                <h3>PDF Download</h3>
+                <p>Export timetables as PDFs for easy printing, sharing, and distribution to students and faculty.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Constraints Section -->
+    <section class="constraints">
+        <h2 class="section-title">Scheduling Constraints</h2>
+        <div class="constraints-container">
+            <div class="constraints-visual">
+                <div class="timetable-demo">
+                    <div class="constraint-highlight" id="constraint1">35 periods per week</div>
+                    <div class="constraint-highlight" id="constraint2">3 consecutive lab periods</div>
+                    <div class="constraint-highlight" id="constraint3">Max 3 subjects per day</div>
+                    <div class="constraint-highlight" id="constraint4">Max 2 consecutive periods</div>
+                    <div class="constraint-highlight" id="constraint5">No teacher conflicts</div>
+                </div>
+            </div>
+            <div class="constraints-list">
+                <div class="constraint-item active" data-constraint="constraint1">
+                    <h3><i class="fas fa-check-circle"></i> Total Weekly Periods</h3>
+                    <p>Exactly 35 periods per class per week, ensuring complete coverage of all subjects.</p>
+                </div>
+                <div class="constraint-item" data-constraint="constraint2">
+                    <h3><i class="fas fa-check-circle"></i> Lab Periods</h3>
+                    <p>Labs are fixed to 3 consecutive periods, once per week, and cannot start in first period.</p>
+                </div>
+                <div class="constraint-item" data-constraint="constraint3">
+                    <h3><i class="fas fa-check-circle"></i> Daily Subject Limits</h3>
+                    <p>A subject cannot appear more than 3 times per day to prevent overloading students.</p>
+                </div>
+                <div class="constraint-item" data-constraint="constraint4">
+                    <h3><i class="fas fa-check-circle"></i> Consecutive Subject Limits</h3>
+                    <p>A subject can appear in at most 2 consecutive periods for better learning effectiveness.</p>
+                </div>
+                <div class="constraint-item" data-constraint="constraint5">
+                    <h3><i class="fas fa-check-circle"></i> Faculty Availability Check</h3>
+                    <p>Ensures no teacher conflicts across multiple classes during timetable generation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technologies Section -->
+    <section class="technologies">
+        <h2 class="section-title">Technologies Used</h2>
+        <div class="tech-container">
+            <div class="tech-category">
+                <h3>Frontend</h3>
+                <div class="tech-items">
+                    <div class="tech-item">
+                        <i class="fab fa-html5"></i>
+                        <p>HTML5</p>
+                    </div>
+                    <div class="tech-item">
+                        <i class="fab fa-css3-alt"></i>
+                        <p>CSS3</p>
+                    </div>
+                    <div class="tech-item">
+                        <i class="fab fa-js"></i>
+                        <p>JavaScript</p>
+                    </div>
+                </div>
+                <p class="tech-description">Modern, responsive interface with smooth animations and intuitive controls</p>
+            </div>
+            <div class="tech-category">
+                <h3>Backend (Optional)</h3>
+                <div class="tech-items">
+                    <div class="tech-item">
+                        <i class="fas fa-database"></i>
+                        <p>Firebase</p>
+                    </div>
+                </div>
+                <p class="tech-description">Integration for storing and retrieving timetable data securely</p>
+            </div>
+            <div class="tech-category">
+                <h3>Export Options</h3>
+                <div class="tech-items">
+                    <div class="tech-item">
+                        <i class="fas fa-file-pdf"></i>
+                        <p>jsPDF</p>
+                    </div>
+                </div>
+                <p class="tech-description">Allows PDF download for easy sharing and printing</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>How does the timetable ensure fairness in subject distribution?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>The system ensures that no subject appears more than 3 times per day and never more than 2 times consecutively. This prevents overloading students with the same subject and maintains a balanced distribution throughout the week.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Can I manually edit the timetable?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes! You can manually assign teachers and subjects before generating the timetable. Once generated, you can also make adjustments if needed, though the system will warn you about any constraint violations.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>How

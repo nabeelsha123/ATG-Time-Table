@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATG - Register</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+
+<body>
+    <!-- Loading Screen -->
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-text">ATG</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html" class="active">Register</a></li>
+        </ul>
+        <div class="theme-toggle">
+            <i class="fas fa-moon"></i>
+        </div>
+        <div class="burger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+    <!-- Registration Form -->
+    <div class="auth-container animate__animated animate__fadeIn">
+        <div class="auth-header">
+            <div class="logo-text">ATG</div>
+            <h2>Create an Account</h2>
+            <p>Register to use the automatic timetable generator</p>
+        </div>
+
+        <form id="register-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="first-name">First Name</label>
+                    <input type="text" id="first-name" placeholder="Enter your first name" required>
+                    <div id="first-name-error" class="error-message"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="last-name">Last Name</label>
+                    <input type="text" id="last-name" placeholder="Enter your last name" required>
+                    <div id="last-name-error" class="error-message"></div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="Enter your email address" required>
+                <div id="email-error" class="error-message"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" placeholder="Enter your phone number">
+                <div id="phone-error" class="error-message"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="user-type">Account Type</label>
+                <div class="select-wrapper">
+                    <select id="user-type" required>
+                        <option value="">Select account type</option>
+                        <option value="student">Student</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                </div>
+                <div id="user-type-error" class="error-message"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="password-field">
+                    <input type="password" id="password" placeholder="Create a strong password" required>
+                    <span class="password-toggle" id="toggle-password">
+                        <i class="fas fa-eye"></i>
+                    </span>
+                </div>
+                <div class="password-strength">
+                    <div class="password-strength-bar" id="password-strength-bar"></div>
+                </div>
+                <div class="password-requirements">
+                    Password must be at least 8 characters with uppercase, lowercase, number, and special character
+                </div>
+                <div id="password-error" class="error-message"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirm-password">Confirm Password</label>
+                <div class="password-field">
+                    <input type="password" id="confirm-password" placeholder="Confirm your password" required>
+                    <span class="password-toggle" id="toggle-confirm-password">
+                        <i class="fas fa-eye"></i>
+                    </span>
+                </div>
+                <div id="confirm-password-error" class="error-message"></div>
+            </div>
+
+            <div class="terms-checkbox">
+                <input type="checkbox" id="terms" required>
+                <label for="terms">I agree to the <a href="#" id="terms-link">Terms of Service</a> and <a href="#"
+                        id="privacy-link">Privacy Policy</a></label>
+            </div>
+            <div id="terms-error" class="error-message"></div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">
+                Create Account
+            </button>
+
+            <div id="register-error" class="error-message"></div>
+            <div id="register-success" class="success-message"></div>
+        </form>
+
+        <div class="auth-footer">
+            Already have an account? <a href="login.html">Log in here</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <span class="logo-text">ATG</span>
+                <p>Automatic Timetable Generator</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="register.html">Register</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Automatic Timetable Generator. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.2.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.2.0/firebase-auth.js";
+    import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/11.2.0/firebase-database.js";
+
+    // ✅ Firebase Configuration
+    const firebaseConfig = {
+        apiKey: "AIzaSyDISijyQwv0wZ-4i-jHdKDOe9zorkpWpbk",
+        authDomain: "timetablegenerator-tg.firebaseapp.com",
+        databaseURL: "https://timetablegenerator-tg-default-rtdb.firebaseio.com",
+        projectId: "timetablegenerator-tg",
+        storageBucket: "timetablegenerator-tg.appspot.com",
+        messagingSenderId: "973876403718",
+        appId: "1:973876403718:web:2cd359227fd6dae06bed87",
+        measurementId: "G-7DGWGXZVW4"
+    };
+
+    // ✅ Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const database = getDatabase(app);
+
+    // ✅ Make Firebase available globally for script.js
+    window.auth = auth;
+    window.database = database;
+    window.ref = ref;
+    window.set = set;
+    window.onAuthStateChanged = onAuthStateChanged;
+    window.createUserWithEmailAndPassword = createUserWithEmailAndPassword;
+        // Check if user is already logged in
+        onAuthStateChanged(auth, (user) => {
+    if (user && window.location.pathname !== "/register.html") {
+        // Redirect users who are logged in (except when they are on the register page)
+        window.location.href = "index.html";
+    }
+});
+
+
+        // Password strength functionality
+        const passwordInput = document.getElementById("password");
+        const strengthBar = document.getElementById("password-strength-bar");
+
+        passwordInput.addEventListener("input", function () {
+            const password = this.value;
+            let strength = 0;
+
+            // Calculate password strength
+            if (password.length >= 8) strength += 1;
+            if (/[A-Z]/.test(password)) strength += 1;
+            if (/[a-z]/.test(password)) strength += 1;
+            if (/[0-9]/.test(password)) strength += 1;
+            if (/[^A-Za-z0-9]/.test(password)) strength += 1;
+
+            // Update strength bar
+            const percent = (strength / 5) * 100;
+            strengthBar.style.width = percent + "%";
+
+            // Set color based on strength
+            if (strength <= 1) {
+                strengthBar.style.backgroundColor = "#e53935";  // Red - very weak
+            } else if (strength <= 2) {
+                strengthBar.style.backgroundColor = "#ffb300";  // Amber - weak
+            } else if (strength <= 3) {
+                strengthBar.style.backgroundColor = "#fdd835";  // Yellow - medium
+            } else if (strength <= 4) {
+                strengthBar.style.backgroundColor = "#7cb342";  // Light green - strong
+            } else {
+                strengthBar.style.backgroundColor = "#43a047";  // Green - very strong
+            }
+        });
+
+        // Toggle password visibility
+        document.getElementById("toggle-password").addEventListener("click", function () {
+            togglePasswordVisibility("password", this);
+        });
+
+        document.getElementById("toggle-confirm-password").addEventListener("click", function () {
+            togglePasswordVisibility("confirm-password", this);
+        });
+
+        function togglePasswordVisibility(inputId, toggleElement) {
+            const passwordInput = document.getElementById(inputId);
+            const icon = toggleElement.querySelector("i");
+
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                icon.classList.remove("fa-eye");
+                icon.classList.add("fa-eye-slash");
+            } else {
+                passwordInput.type = "password";
+                icon.classList.remove("fa-eye-slash");
+                icon.classList.add("fa-eye");
+            }
+        }
+
+        // Handle terms and privacy links
+        document.getElementById("terms-link").addEventListener("click", function (e) {
+            e.preventDefault();
+            alert("Terms of Service will be displayed here");
+        });
+
+        // Continue from where the previous code was cut off
+        document.getElementById("privacy-link").addEventListener("click", function (e) {
+            e.preventDefault();
+            alert("Privacy Policy will be displayed here");
+        });
+
+        // Handle registration form submission
+        document.addEventListener("DOMContentLoaded", function () {
+            const registerForm = document.getElementById("register-form");
+
+            if (!registerForm) {
+                console.error("❌ Register form not found! Check if the ID is correct.");
+                return;
+            }
+
+            registerForm.addEventListener("submit", function (e) {
+                e.preventDefault();
+
+                // Get form values
+                const firstName = document.getElementById("first-name").value.trim();
+                const lastName = document.getElementById("last-name").value.trim();
+                const email = document.getElementById("email").value.trim();
+                const phone = document.getElementById("phone").value.trim();
+                const userType = document.getElementById("user-type").value;
+                const password = document.getElementById("password").value;
+                const confirmPassword = document.getElementById("confirm-password").value;
+                const termsAccepted = document.getElementById("terms").checked;
+
+                // Reset error messages
+                const errorElements = document.querySelectorAll(".error-message");
+                errorElements.forEach(el => el.style.display = "none");
+
+                // ✅ Form Validation
+                let isValid = true;
+
+                if (!firstName) showError("first-name-error", "First name is required", isValid = false);
+                if (!lastName) showError("last-name-error", "Last name is required", isValid = false);
+                if (!email) showError("email-error", "Email is required", isValid = false);
+                else if (!/\S+@\S+\.\S+/.test(email)) showError("email-error", "Enter a valid email", isValid = false);
+                if (phone && !/^\d{10}$/.test(phone)) showError("phone-error", "Enter a valid 10-digit phone number", isValid = false);
+                if (!userType) showError("user-type-error", "Select an account type", isValid = false);
+
+                // ✅ Password Validation
+                if (!password) showError("password-error", "Password is required", isValid = false);
+                else if (password.length < 8) showError("password-error", "Must be at least 8 characters", isValid = false);
+                else if (!/[A-Z]/.test(password)) showError("password-error", "Must contain an uppercase letter", isValid = false);
+                else if (!/[a-z]/.test(password)) showError("password-error", "Must contain a lowercase letter", isValid = false);
+                else if (!/[0-9]/.test(password)) showError("password-error", "Must contain a number", isValid = false);
+                else if (!/[^A-Za-z0-9]/.test(password)) showError("password-error", "Must contain a special character", isValid = false);
+
+                if (!confirmPassword) showError("confirm-password-error", "Please confirm your password", isValid = false);
+                else if (password !== confirmPassword) showError("confirm-password-error", "Passwords do not match", isValid = false);
+                if (!termsAccepted) showError("terms-error", "You must agree to the Terms", isValid = false);
+
+                if (!isValid) return;
+
+                // ✅ Show Loading State
+                const submitButton = e.target.querySelector('button[type="submit"]');
+                submitButton.textContent = "Creating Account...";
+                submitButton.disabled = true;
+
+                // ✅ Firebase User Registration
+                createUserWithEmailAndPassword(auth, email, password)
+                    .then((userCredential) => {
+                        const userId = userCredential.user.uid;
+
+                        // ✅ Store User Data in Firebase Database
+                        return set(ref(database, `users/${userId}`), {
+                            firstName: firstName,
+                            lastName: lastName,
+                            email: email,
+                            phone: phone || null,
+                            userType: userType,
+                            createdAt: new Date().toISOString(),
+                            semesters: {},
+                            faculties: {},
+                            classes: {},
+                            timetables: {}
+                        }).then(() => {
+                            alert("Account created successfully!");
+                            window.location.href = "home.html"; // ✅ Redirect after successful registration
+                        });
+                    })
+                    .catch((error) => {
+                        // ✅ Reset UI state on error
+                        submitButton.textContent = "Create Account";
+                        submitButton.disabled = false;
+
+                        let errorMessage;
+                        switch (error.code) {
+                            case 'auth/email-already-in-use': errorMessage = "Email already in use."; break;
+                            case 'auth/invalid-email': errorMessage = "Invalid email format."; break;
+                            case 'auth/weak-password': errorMessage = "Password too weak."; break;
+                            default: errorMessage = "Registration failed. Try again."; console.error("Error:", error);
+                        }
+
+                        document.getElementById("register-error").textContent = errorMessage;
+                        document.getElementById("register-error").style.display = "block";
+                    });
+            });
+        });
+
+            // ✅ Helper Function to Show Errors
+            function showError(elementId, message, isValid) {
+                document.getElementById(elementId).textContent = message;
+                document.getElementById(elementId).style.display = "block";
+            }
+            // Loading screen and theme handling
+            window.onload = function () {
+                // Loading screen fade out
+                setTimeout(function () {
+                    document.querySelector('.loading-screen').style.opacity = '0';
+                    setTimeout(function () {
+                        document.querySelector('.loading-screen').style.display = 'none';
+                    }, 500);
+                }, 1000);
+
+                // Theme toggle
+                const themeToggle = document.querySelector('.theme-toggle');
+                themeToggle.addEventListener('click', () => {
+                    document.body.classList.toggle('light-theme');
+                    if (document.body.classList.contains('light-theme')) {
+                        themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                    } else {
+                        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                    }
+
+                    // Save theme preference
+                    localStorage.setItem('theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');
+                });
+
+                // Apply saved theme
+                if (localStorage.getItem('theme') === 'light') {
+                    document.body.classList.add('light-theme');
+                    themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                }
+
+                // Mobile navigation toggle
+                const burger = document.querySelector('.burger');
+                const nav = document.querySelector('.nav-links');
+                burger.addEventListener('click', () => {
+                    nav.classList.toggle('nav-active');
+                    burger.classList.toggle('toggle');
+                });
+            };
+
+    </script>
+    <script src="script.js" type="module"></script>
